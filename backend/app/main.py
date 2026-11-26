@@ -1,4 +1,5 @@
-﻿import logging
+import logging
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -70,6 +71,7 @@ app.add_middleware(
     allow_origins=[
         "http://127.0.0.1:5173",
         "http://localhost:5173",
+        os.getenv("FRONTEND_ORIGIN", "https://fireguardai-web-70milionlion.onrender.com"),
     ],
     allow_credentials=False,
     allow_methods=["GET", "POST"],
